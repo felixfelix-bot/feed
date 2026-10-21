@@ -587,6 +587,24 @@ fi
 # ---------------------------------------------------------------------------
 
 echo ""
+
+# ---------------------------------------------------------------------------
+# 8. CI wiring: validate-feed.yml must run this suite (QGATE full-suite-green
+#    needs a CI hook; the suite existing only locally is a gate hole).
+# ---------------------------------------------------------------------------
+
+echo "== 8. CI wiring: suite runs in validate-feed.yml =="
+
+VF="$ROOT/.github/workflows/validate-feed.yml"
+if [ ! -f "$VF" ]; then
+    fail "validate-feed.yml not found"
+else
+    grep -q 'tests/test-index-feed.sh' "$VF" \
+        && pass "validate-feed.yml invokes the index suite" \
+        || fail "validate-feed.yml never runs tests/test-index-feed.sh (suite is local-only)"
+fi
+
+echo ""
 if [ "$fails" -eq 0 ]; then
     echo "ALL TESTS PASSED"
     exit 0
