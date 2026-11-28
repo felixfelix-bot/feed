@@ -76,6 +76,13 @@ jobs:
           done
           echo "Critical files present."
 
+      - name: Index pipeline test suite (sh tests/test-index-feed.sh)
+        # The feed-index generators (target-to-arch, artifact-arch,
+        # generate-*-index, index-feed) are plain shell and fully testable on
+        # ubuntu-latest: the suite ships its own apk stubs, needs no SDK, and
+        # takes seconds. Sections 6c/6g pin the workflow contracts too.
+        run: sh tests/test-index-feed.sh
+
   go-smoke:
     name: Go cross-compile (no SDK)
     runs-on: ubuntu-latest
